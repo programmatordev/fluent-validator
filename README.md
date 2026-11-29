@@ -37,7 +37,7 @@ offering an easy-to-use and intuitive API to validate user input or other data i
 
 ## Requirements
 
-- PHP 8.4 or higher.
+- PHP 8.4.1 or higher.
 
 ## Installation
 

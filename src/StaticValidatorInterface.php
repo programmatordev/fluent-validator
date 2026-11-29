@@ -19,6 +19,59 @@ interface StaticValidatorInterface
         ?bool $includeInternalMessages = null,
     ): ChainedValidatorInterface&Validator;
 
+    public static function audio(
+        string|int|null $maxSize = null,
+        ?bool $binaryFormat = null,
+        array|string|null $mimeTypes = null,
+        ?int $filenameMaxLength = null,
+        int|float|null $minDuration = null,
+        int|float|null $maxDuration = null,
+        ?int $minBitrate = null,
+        ?int $maxBitrate = null,
+        ?array $allowedSampleRates = null,
+        ?int $minChannels = null,
+        ?int $maxChannels = null,
+        ?array $allowedCodecs = null,
+        ?array $allowedContainers = null,
+        ?string $notFoundMessage = null,
+        ?string $notReadableMessage = null,
+        ?string $maxSizeMessage = null,
+        ?string $mimeTypesMessage = null,
+        ?string $disallowEmptyMessage = null,
+        ?string $filenameTooLongMessage = null,
+        ?string $uploadIniSizeErrorMessage = null,
+        ?string $uploadFormSizeErrorMessage = null,
+        ?string $uploadPartialErrorMessage = null,
+        ?string $uploadNoFileErrorMessage = null,
+        ?string $uploadNoTmpDirErrorMessage = null,
+        ?string $uploadCantWriteErrorMessage = null,
+        ?string $uploadExtensionErrorMessage = null,
+        ?string $uploadErrorMessage = null,
+        ?string $minDurationMessage = null,
+        ?string $maxDurationMessage = null,
+        ?string $durationNotDetectedMessage = null,
+        ?string $minBitrateMessage = null,
+        ?string $maxBitrateMessage = null,
+        ?string $bitrateNotDetectedMessage = null,
+        ?string $unsupportedSampleRateMessage = null,
+        ?string $sampleRateNotDetectedMessage = null,
+        ?string $minChannelsMessage = null,
+        ?string $maxChannelsMessage = null,
+        ?string $channelsNotDetectedMessage = null,
+        ?string $corruptedMessage = null,
+        ?string $noAudioStreamMessage = null,
+        ?string $multipleAudioStreamsMessage = null,
+        ?string $unsupportedCodecMessage = null,
+        ?string $unsupportedContainerMessage = null,
+        ?array $groups = null,
+        mixed $payload = null,
+        array|string|null $extensions = null,
+        ?string $extensionsMessage = null,
+        ?string $filenameCharset = null,
+        ?string $filenameCountUnit = null,
+        ?string $filenameCharsetMessage = null,
+    ): ChainedValidatorInterface&Validator;
+
     public static function bic(
         ?array $options = null,
         ?string $message = null,
@@ -41,6 +94,7 @@ interface StaticValidatorInterface
         callable|string|null $callback = null,
         ?array $groups = null,
         mixed $payload = null,
+        ?string $message = null,
     ): ChainedValidatorInterface&Validator;
 
     public static function cardScheme(
@@ -118,6 +172,13 @@ interface StaticValidatorInterface
         ?bool $alpha3 = null,
         ?array $groups = null,
         mixed $payload = null,
+    ): ChainedValidatorInterface&Validator;
+
+    public static function cron(
+        ?string $message = null,
+        ?array $groups = null,
+        mixed $payload = null,
+        ?string $mode = null,
     ): ChainedValidatorInterface&Validator;
 
     public static function cssColor(
@@ -657,6 +718,7 @@ interface StaticValidatorInterface
         ?array $groups = null,
          $payload = null,
         ?bool $traverse = null,
+        ?bool $restrictGroups = null,
     ): ChainedValidatorInterface&Validator;
 
     public static function video(
@@ -709,6 +771,12 @@ interface StaticValidatorInterface
         ?string $unsupportedContainerMessage = null,
         ?array $groups = null,
         mixed $payload = null,
+        array|string|null $extensions = null,
+        ?string $extensionsMessage = null,
+        ?string $filenameCharset = null,
+        ?string $filenameCountUnit = null,
+        ?string $filenameCharsetMessage = null,
+        ?string $thumbnailNotAllowedMessage = null,
     ): ChainedValidatorInterface&Validator;
 
     public static function week(
