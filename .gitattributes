@@ -1,0 +1,7 @@
+/.ddev export-ignore
+/.github export-ignore
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/bin export-ignore
+/phpunit.xml.dist export-ignore
+/tests export-ignore
