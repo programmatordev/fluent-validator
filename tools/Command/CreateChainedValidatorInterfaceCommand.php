@@ -1,9 +1,9 @@
 <?php
 
-namespace ProgrammatorDev\FluentValidator\Command;
+namespace ProgrammatorDev\FluentValidator\Tools\Command;
 
 use Composer\InstalledVersions;
-use ProgrammatorDev\FluentValidator\Writer\InterfaceWriter;
+use ProgrammatorDev\FluentValidator\Tools\Writer\InterfaceWriter;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;

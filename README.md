@@ -37,7 +37,7 @@ offering an easy-to-use and intuitive API to validate user input or other data i
 
 ## Requirements
 
-- PHP 8.4 or higher.
+- PHP 8.4.1 or higher.
 
 ## Installation
 
@@ -137,12 +137,13 @@ For custom constraints, check the [Custom Constraints](#custom-constraints) sect
 ### `validate`
 
 ```php
+use Symfony\Component\Validator\ConstraintViolationListInterface;
 use Symfony\Component\Validator\Constraints\GroupSequence;
 
 validate(mixed $value, ?string $name = null, string|GroupSequence|array|null $groups = null): ConstraintViolationListInterface
 ```
 
-Returns a `ConstraintViolationList` object, acting as an array of errors.
+Returns a `ConstraintViolationListInterface` containing the constraint violations.
 
 ```php
 use ProgrammatorDev\FluentValidator\Validator;
@@ -176,12 +177,11 @@ try {
     Validator::notBlank()->email()->assert($email);
 }
 catch (ValidationFailedException $exception) {
-    // the exception message will always be the first error thrown
+    // the exception message is taken from the first constraint violation
     $message = $exception->getMessage();
     // value that failed validation
     $invalidValue = $exception->getInvalidValue();
-    // get access to all errors
-    // returns a ConstraintViolationList object like in the validate method
+    // returns all constraint violations, as in the validate method
     $errors = $exception->getViolations();
     
     // ...
@@ -338,6 +338,8 @@ Validator::setTranslator(new Translator('pt'));
 // now all error messages will be in Portuguese
 Validator::notBlank()->validate('');
 ```
+
+The bundled `Translator` throws a `NoSuchTranslationException` when Symfony Validator does not provide a translation file for the requested locale.
 
 To add your own translations, you can integrate a custom translator.
 
