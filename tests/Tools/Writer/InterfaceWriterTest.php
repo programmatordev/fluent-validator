@@ -1,9 +1,9 @@
 <?php
 
-namespace ProgrammatorDev\FluentValidator\Test\Writer;
+namespace ProgrammatorDev\FluentValidator\Test\Tools\Writer;
 
 use PHPUnit\Framework\TestCase;
-use ProgrammatorDev\FluentValidator\Writer\InterfaceWriter;
+use ProgrammatorDev\FluentValidator\Tools\Writer\InterfaceWriter;
 
 class InterfaceWriterTest extends TestCase
 {

@@ -35,6 +35,30 @@ jobs:
       - name: Execute tests
         run: vendor/bin/phpunit
 
+  locked-dependencies:
+    name: Locked Dependencies Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          tools: composer:v2
+          coverage: none
+
+      - name: Validate Composer configuration
+        run: composer validate --strict
+
+      - name: Install locked dependencies
+        run: composer install --prefer-dist --no-interaction --no-progress
+
+      - name: Execute tests
+        run: vendor/bin/phpunit
+
   lowest-dependencies:
     name: Lowest Dependencies Test
     runs-on: ubuntu-latest

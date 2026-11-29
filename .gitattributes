@@ -1,0 +1,8 @@
+/.ddev export-ignore
+/.github export-ignore
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/composer.lock export-ignore
+/phpunit.xml.dist export-ignore
+/tests export-ignore
+/tools export-ignore
