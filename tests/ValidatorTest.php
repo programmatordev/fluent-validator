@@ -85,6 +85,24 @@ class ValidatorTest extends AbstractTestCase
         $this->validator->assert(16);
     }
 
+    public function testAssertExceptionExposesValidationDetails(): void
+    {
+        $validator = Validator::greaterThanOrEqual(18)->lessThan(10);
+
+        try {
+            $validator->assert(16);
+        }
+        catch (ValidationFailedException $exception) {
+            $this->assertSame(16, $exception->getInvalidValue());
+            $this->assertCount(2, $exception->getViolations());
+            $this->assertSame($exception->getViolations()->get(0)->getMessage(), $exception->getMessage());
+
+            return;
+        }
+
+        $this->fail('Expected validation to fail.');
+    }
+
     public function testAssertFailWithName(): void
     {
         $this->expectException(ValidationFailedException::class);
