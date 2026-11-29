@@ -1,6 +1,6 @@
 <?php
 
-namespace ProgrammatorDev\FluentValidator\Writer;
+namespace ProgrammatorDev\FluentValidator\Tools\Writer;
 
 class InterfaceWriter
 {
@@ -11,7 +11,7 @@ class InterfaceWriter
         ?string $outputDirectory = null,
     )
     {
-        $outputDirectory ??= dirname(__DIR__);
+        $outputDirectory ??= dirname(__DIR__, 2) . '/src';
         $filename = sprintf('%s/%s.php', rtrim($outputDirectory, '/'), $this->interfaceName);
 
         $this->file = new \SplFileObject($filename, 'w');

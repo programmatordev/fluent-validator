@@ -29,7 +29,8 @@
     },
     "autoload-dev": {
         "psr-4": {
-            "ProgrammatorDev\\FluentValidator\\Test\\": "tests/"
+            "ProgrammatorDev\\FluentValidator\\Test\\": "tests/",
+            "ProgrammatorDev\\FluentValidator\\Tools\\": "tools/"
         }
     },
     "config": {
